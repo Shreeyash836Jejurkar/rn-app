@@ -1,4 +1,6 @@
 {
   "name": "MicroFE",
-  "displayName": "MicroFE"
+  "displayName": "MicroFE",
+  "localChunks": ["src_LocalModule_LocalModule_tsx"],
+  "remoteChunks": ["src_RemoteModule_RemoteModule_tsx"]
 }

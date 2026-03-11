@@ -1,0 +1,15 @@
+diff --git a/node_modules/@callstack/repack/dist/loaders/babelSwcLoader/swc.js b/node_modules/@callstack/repack/dist/loaders/babelSwcLoader/swc.js
+--- a/node_modules/@callstack/repack/dist/loaders/babelSwcLoader/swc.js
++++ b/node_modules/@callstack/repack/dist/loaders/babelSwcLoader/swc.js
+@@ -6,7 +6,10 @@
+ exports.getSupportedSwcConfigurableTransforms = getSupportedSwcConfigurableTransforms;
+ exports.getSupportedSwcCustomTransforms = getSupportedSwcCustomTransforms;
+ exports.getSupportedSwcNormalTransforms = getSupportedSwcNormalTransforms;
+-const SWC_SUPPORTED_NORMAL_RULES = new Set(['transform-block-scoping', 'transform-classes', 'transform-class-static-block', 'transform-destructuring', 'transform-async-to-generator', 'transform-async-generator-functions', 'transform-unicode-regex', 'transform-named-capturing-groups-regex', 'transform-spread', 'transform-parameters', 'transform-function-name', 'transform-logical-assignment-operators', 'transform-sticky-regex', 'transform-literals', 'transform-optional-catch-binding', 'transform-arrow-functions', 'transform-numeric-separator', 'transform-shorthand-properties', 'transform-computed-properties']);
++// Patched: 'transform-destructuring' and 'transform-async-generator-functions' removed so Babel handles them.
++// - transform-destructuring: avoids rspack SWC panic "Object rest pattern should be removed by es2018::object_rest_spread pass"
++// - transform-async-generator-functions: Hermes needs Babel transform for async generators
++const SWC_SUPPORTED_NORMAL_RULES = new Set(['transform-block-scoping', 'transform-classes', 'transform-class-static-block', 'transform-async-to-generator', 'transform-unicode-regex', 'transform-named-capturing-groups-regex', 'transform-spread', 'transform-parameters', 'transform-function-name', 'transform-logical-assignment-operators', 'transform-sticky-regex', 'transform-literals', 'transform-optional-catch-binding', 'transform-arrow-functions', 'transform-numeric-separator', 'transform-shorthand-properties', 'transform-computed-properties']);
+ 
+ // NOTE: 'transform-class-properties' and 'transform-private-methods' are disabled here
+ // because, when combined with loose mode, these cause an internal swc error. Needs fixing upstream
